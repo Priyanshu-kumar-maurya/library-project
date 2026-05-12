@@ -1,0 +1,265 @@
+================================================================
+  BCA FINAL YEAR PROJECT — HARD COPY SUBMISSION GUIDE
+  Student: Priyanshu Kumar Maurya | Roll No: 24736108322
+  University: Veer Bahadur Singh Purvanchal University, Jaunpur
+  Session: 2024-2026 | 6th Semester
+================================================================
+
+YE FILE PADHNE KE BAAD AAPKO PATA CHALEGA KI HARD COPY
+BANANE KE LIYE STEP-BY-STEP KYA KARNA HAI.
+
+================================================================
+STEP 1 — MS WORD FILE BANAO
+================================================================
+
+1. MS Word open karo.
+2. Ek naya document banao (Ctrl + N).
+3. SABSE PEHLE ye settings karo:
+
+   PAGE MARGINS SET KARO:
+   - Layout tab > Margins > Custom Margins click karo
+   - Top:    1 inch (2.54 cm)
+   - Bottom: 1 inch (2.54 cm)
+   - Right:  1 inch (2.54 cm)
+   - Left:   1.5 inch (3.81 cm)  <-- Binding ke liye extra
+   - OK karo
+
+   PAGE SIZE:
+   - Layout > Size > A4 select karo
+
+   FONT SETTINGS (poore document ke liye):
+   - Ctrl+A dabao (sab select hoga)
+   - Font: Times New Roman
+   - Size: 12
+   - Line Spacing: 1.5
+   (Home tab > Line Spacing > 1.5)
+
+================================================================
+STEP 2 — REPORT KA CONTENT PASTE KARO
+================================================================
+
+1. Is file ko kholo:
+   C:\Users\Dell\.gemini\antigravity\brain\
+   8705a498-71f6-4878-ba3f-d77ace1acfac\BCA_Project_Report.md
+
+2. Us file ka SARA content copy karo (Ctrl+A, Ctrl+C)
+
+3. MS Word mein paste karo (Ctrl+V)
+
+4. Ab ye formatting manually karo:
+
+   CHAPTER HEADINGS (jaise "CHAPTER 1: INTRODUCTION"):
+   - Select karo heading
+   - Font: Times New Roman
+   - Size: 16
+   - Bold: Yes (Ctrl+B)
+   - UPPERCASE: Yes (Shift+F3 dabao ya manually type)
+   - Har chapter heading ek naye page se shuru karo
+     (heading ke upar Ctrl+Enter dabao)
+
+   SUB-HEADINGS (jaise "1.1 Abstract", "1.2 Introduction"):
+   - Select karo
+   - Font: Times New Roman
+   - Size: 14
+   - Bold: Yes
+
+   BODY TEXT (normal paragraphs):
+   - Font: Times New Roman
+   - Size: 12
+   - Line Spacing: 1.5
+
+================================================================
+STEP 3 — SCREENSHOTS DALO (BAHUT ZAROORI!)
+================================================================
+
+YE KARO:
+1. Apna project start karo:
+   - library-project folder mein jaao
+   - nodemon server.js ya node server.js chalaao
+   - Browser mein kholo: localhost:3000/login.html
+
+2. YE 12 SCREENSHOTS LO (Windows + Shift + S):
+
+   SCREENSHOT 1: Login Page
+   - localhost:3000/login.html ka screenshot lo
+
+   SCREENSHOT 2: Registration Page
+   - localhost:3000/register.html ka screenshot lo
+
+   SCREENSHOT 3: Admin Dashboard
+   - Admin se login karo (pk1062417@gmail.com)
+   - Dashboard ka screenshot lo (charts dikhenge)
+
+   SCREENSHOT 4: Book Catalog (Admin View)
+   - Books tab pe jaao (Admin)
+   - Table wali list ka screenshot lo
+
+   SCREENSHOT 5: Add New Book Form
+   - "+ Add New Book" button dabao
+   - Form ka screenshot lo
+
+   SCREENSHOT 6: Members Page
+   - Members tab ka screenshot lo
+
+   SCREENSHOT 7: Issue Book
+   - Issue Book tab ka screenshot lo
+
+   SCREENSHOT 8: Return Book
+   - Return Book tab ka screenshot lo
+
+   SCREENSHOT 9: Book Catalog (Student View)
+   - Student se login karo (mauryaazad851@gmail.com)
+   - Books tab — Card layout ka screenshot lo
+
+   SCREENSHOT 10: Reservations Page
+   - Admin se login karo
+   - Reservations tab ka screenshot lo
+
+   SCREENSHOT 11: My Profile Page
+   - Profile tab ka screenshot lo
+
+   SCREENSHOT 12: Reports Page
+   - Reports tab ka screenshot lo
+
+3. Har screenshot ko CHAPTER 9 (Implementation) mein paste karo
+   Caption likho neeche jaise:
+   "Figure 1: Login Page of Library Management System"
+   "Figure 2: Student Registration Page"
+   aur aage aisi hi...
+
+================================================================
+STEP 4 — SOURCE CODE DALO
+================================================================
+
+1. Is file ko Notepad mein kholo:
+   C:\Users\Dell\OneDrive\Desktop\library-project\
+   Source_Code_Appendix.txt
+
+2. Sara code copy karo
+
+3. Word mein CHAPTER 14 (Appendix) ke baad paste karo
+
+4. Source code ki formatting:
+   - Font: Courier New (ya Consolas)
+   - Size: 10 (thoda chhota taaki pages mein fit ho)
+   - Line Spacing: 1.0 (single)
+
+================================================================
+STEP 5 — SUPERVISOR SE CERTIFICATE SIGN KARWAO
+================================================================
+
+1. Certificate page print karo (bina signature ke)
+2. Apne Project Guide (supervisor) se sign karwao
+3. HOD (Head of Department) se bhi sign karwao
+4. Apna sign karo Declaration page par
+
+NOTE: Supervisor ka naam Word mein bharo certificate mein
+      tab print karo.
+
+================================================================
+STEP 6 — PRINT KARO
+================================================================
+
+1. Ctrl+P dabao (Print)
+2. Paper: A4
+3. Sides: Single-sided print (ek taraf)
+   (ya college ke hisaab se double-sided bhi ho sakta hai)
+4. Quality: Best / High
+
+PRINT ORDER:
+  Page 1:  Cover Page
+  Page 2:  Certificate (blank — sign baad mein hoga)
+  Page 3:  Declaration (sign karo)
+  Page 4:  Acknowledgement
+  Page 5:  Preface
+  Page 6:  Table of Contents
+  Page 7 onwards: Chapters 1 to 14 (Source Code)
+
+================================================================
+STEP 7 — BINDING KARWAO (BAHUT ZAROORI!)
+================================================================
+
+VBSPU RULE:
+- HARDBOUND binding CHAHIYE (Spiral/Ring bind NAHI chalega!)
+- Cover: BLACK color
+- Cover par writing: GOLDEN (Gold color) INK
+- Binding shop se bolna: "Hard bind with black cover golden print"
+
+COVER PAGE PAR YE LIKHNA HAI (Golden letters mein):
+
+   ┌─────────────────────────────────────────┐
+   │                                         │
+   │       LIBRARY MANAGEMENT SYSTEM        │
+   │                                         │
+   │   A Project Report Submitted for        │
+   │   BCA (6th Semester)                    │
+   │                                         │
+   │   Session: 2024-2026                    │
+   │                                         │
+   │   Submitted By:                         │
+   │   PRIYANSHU KUMAR MAURYA               │
+   │   Roll No: 24736108322                  │
+   │                                         │
+   │   Department of Computer Science        │
+   │   [APNE COLLEGE KA NAAM LIKHO]         │
+   │   Affiliated to                         │
+   │   Veer Bahadur Singh Purvanchal         │
+   │   University, Jaunpur                   │
+   │                                         │
+   └─────────────────────────────────────────┘
+
+================================================================
+STEP 8 — JAMA KARNE SE PEHLE CHECK KARO
+================================================================
+
+YE CHECKLIST FOLLOW KARO:
+
+[ ] Cover page sahi hai (naam, roll no., university)
+[ ] Certificate page par Supervisor ka sign hai
+[ ] Certificate page par HOD ka sign hai
+[ ] Declaration page par AAPKA sign hai
+[ ] All chapters present hain (1 se 14 tak)
+[ ] Screenshots paste kiye hain Implementation chapter mein
+[ ] Source code appendix attached hai
+[ ] Hard binding (black cover, golden letters) hai
+[ ] Total pages: 70-100 ke beech hai
+
+================================================================
+TOTAL MARKS BREAKDOWN (YAAD RAKHNA):
+
+Project Report:     200 marks
+Viva-Voce:          100 marks
+TOTAL:              300 marks
+Passing (40%):      120 marks minimum chahiye
+================================================================
+
+VIVA KI TAIYARI KE LIYE IMPORTANT QUESTIONS:
+
+Q1. Apne project ke baare mein batao.
+A:  "Maine Library Management System banaya hai jo ek
+    web-based application hai. Isme Admin aur Student
+    dono ke liye alag dashboard hai..."
+
+Q2. Kaunsi technology use ki?
+A:  "Backend mein Node.js aur Express.js, Database mein
+    SQLite, Frontend mein HTML, CSS aur JavaScript."
+
+Q3. Database mein kitni tables hain?
+A:  "7 tables hain: users, books, members, issued,
+    returns, fines, aur reservations."
+
+Q4. Authentication kaise ki?
+A:  "JWT (JSON Web Token) se authentication ki aur
+    passwords bcrypt se encrypt kiye."
+
+Q5. Fine calculation kaise hoti hai?
+A:  "14 din baad agar book return nahi ki to Rs.2
+    per day ka fine calculate hota hai automatically."
+
+Q6. Reservation system kya karta hai?
+A:  "Agar koi book available nahi hai (out of stock),
+    to student us book ko online reserve kar sakta hai."
+
+================================================================
+BEST OF LUCK FOR YOUR PROJECT SUBMISSION AND VIVA! 🎓
+================================================================

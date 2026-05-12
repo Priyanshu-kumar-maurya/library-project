@@ -1,0 +1,6 @@
+node_modules/
+library.sqlite
+*.sqlite
+uploads/
+.env
+npm-debug.log*

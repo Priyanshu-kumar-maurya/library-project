@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - Library Management System</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #f0f4f8; }
+    .auth-box { background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; border-top: 4px solid #0a1628; }
+    .auth-box h2 { color: #0a1628; margin-bottom: 8px; }
+    .auth-box p { color: #555; margin-bottom: 24px; font-size: 14px; }
+    .auth-box input { width: 100%; padding: 10px; margin-bottom: 16px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    .auth-box button { width: 100%; padding: 12px; background: #0a1628; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    .auth-box button:hover { background: #1a2a40; }
+    .auth-links { margin-top: 16px; font-size: 12px; }
+    .auth-links a { color: #d4af37; text-decoration: none; }
+    .error-msg { color: #d32f2f; font-size: 12px; margin-bottom: 16px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="auth-box">
+    <h2>📚 LMS Login</h2>
+    <p>Sign in to access the dashboard</p>
+    <div id="error-msg" class="error-msg">Invalid credentials</div>
+    <form id="login-form">
+      <input type="email" id="email" placeholder="Email Address" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button type="submit">Sign In</button>
+    </form>
+    <div class="auth-links">
+      Don't have an account? <a href="register.html">Register here</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const errEl = document.getElementById('error-msg');
+      
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        
+        if (res.ok) {
+          localStorage.setItem('lms_token', data.token);
+          localStorage.setItem('lms_user', data.name);
+          localStorage.setItem('lms_role', data.role);
+          window.location.href = 'index.html';
+        } else {
+          errEl.textContent = data.error || 'Login failed';
+          errEl.style.display = 'block';
+        }
+      } catch (err) {
+        errEl.textContent = 'Server error. Is the backend running?';
+        errEl.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

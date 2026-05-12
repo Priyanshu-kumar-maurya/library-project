@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Library Management System - BCA Project Report</title>
+<style>
+  @page { size: A4; margin: 1in 1in 1in 1.5in; }
+  body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.5; color: #000; }
+  h1 { font-size: 16pt; font-weight: bold; text-transform: uppercase; text-align: center; margin-top: 24pt; }
+  h2 { font-size: 16pt; font-weight: bold; text-transform: uppercase; margin-top: 20pt; }
+  h3 { font-size: 14pt; font-weight: bold; margin-top: 14pt; }
+  table { border-collapse: collapse; width: 100%; margin: 12pt 0; }
+  th, td { border: 1px solid #000; padding: 6pt; font-size: 11pt; }
+  th { background: #eee; font-weight: bold; }
+  ul, ol { margin-left: 20pt; }
+  li { margin-bottom: 4pt; }
+  code { font-family: "Courier New", monospace; font-size: 10pt; background: #f5f5f5; padding: 1pt 3pt; }
+  pre { font-family: "Courier New", monospace; font-size: 9pt; background: #f5f5f5; padding: 8pt; overflow-x: auto; white-space: pre-wrap; border: 1px solid #ccc; }
+  hr { border: none; border-top: 1px solid #000; margin: 16pt 0; }
+  .pb { page-break-before: always; }
+  .ssbox { border: 2px dashed #999; min-height: 180pt; margin: 12pt 0; padding: 12pt; color: #555; font-style: italic; text-align: center; display: flex; align-items: center; justify-content: center; }
+  @media print { .pb { page-break-before: always; } }
+</style>
+</head>
+<body>
+<p><h1>BCA PROJECT REPORT</h1></p><p><hr></p><p><div class="pb"></div><h2>LIBRARY MANAGEMENT SYSTEM</h2></p><p><hr></p><p><strong>Submitted in Partial Fulfillment of the Requirements for the Award of the Degree of</strong></p><p><strong>Bachelor of Computer Applications (BCA)</strong></p><p><strong>Session: 2024 – 2026</strong></p><p><hr></p><p><strong>Submitted By:</strong>
+<strong>Priyanshu Kumar Maurya</strong>
+<strong>Roll No.: 24736108322</strong>
+<strong>BCA — 6th Semester</strong></p><p><hr></p><p><strong>Submitted To:</strong>
+<strong>Department of Computer Science</strong>
+<strong>Veer Bahadur Singh Purvanchal University, Jaunpur</strong>
+<strong>(Affiliated College)</strong></p><p><hr></p><p><em>(Academic Year: 2025 – 2026)</em></p><p><hr></p><p><hr></p><p><div class="pb"></div><h2>DECLARATION</h2></p><p>I, <strong>Priyanshu Kumar Maurya</strong>, a student of BCA 6th Semester, Roll No. <strong>24736108322</strong>, hereby declare that the project report entitled <strong>"Library Management System"</strong> submitted to <strong>Veer Bahadur Singh Purvanchal University, Jaunpur</strong>, is a record of my own work carried out under the guidance of my project supervisor.</p><p>I further declare that this project has not been submitted to any other University or Institution for the award of any degree or diploma.</p><p><strong>Date:</strong> ___________</p><p><strong>Place:</strong> ___________</p><p><strong>Signature of Student</strong></p><p>Priyanshu Kumar Maurya</p><p><hr></p><p><hr></p><p><div class="pb"></div><h2>CERTIFICATE</h2></p><p>This is to certify that the project entitled <strong>"Library Management System"</strong> submitted by <strong>Priyanshu Kumar Maurya</strong> (Roll No. <strong>24736108322</strong>), student of BCA 6th Semester, is a genuine and bonafide work done under my supervision and guidance.</p><p>The work is satisfactory and is recommended for evaluation.</p><p><strong>Date:</strong> ___________</p><p><strong>Place:</strong> ___________</p><p><strong>Signature of Project Guide</strong> &amp;emsp;&amp;emsp;&amp;emsp;&amp;emsp;&amp;emsp; <strong>Signature of H.O.D.</strong></p><p>_______________________&amp;emsp;&amp;emsp;&amp;emsp;&amp;emsp;&amp;emsp; _______________________</p><p>(Project Supervisor) &amp;emsp;&amp;emsp;&amp;emsp;&amp;emsp;&amp;emsp;&amp;emsp;&amp;emsp;&amp;emsp; (Head of Department)</p><p><hr></p><p><hr></p><p><div class="pb"></div><h2>ACKNOWLEDGEMENT</h2></p><p>I would like to express my sincere gratitude to all those who have guided and supported me throughout the development of this project.</p><p>First and foremost, I am deeply thankful to my <strong>Project Guide</strong> and all the faculty members of the <strong>Department of Computer Science</strong> for their constant support, valuable guidance, and encouragement throughout the project.</p><p>I am also grateful to the <strong>Veer Bahadur Singh Purvanchal University, Jaunpur</strong> for providing this opportunity to undertake a project as part of the BCA curriculum, which has been a tremendous learning experience.</p><p>Lastly, I extend my thanks to my <strong>parents and friends</strong> for their moral support and motivation.</p><p><strong>Priyanshu Kumar Maurya</strong>
+Roll No.: 24736108322
+BCA — 6th Semester</p><p><hr></p><p><hr></p><p><div class="pb"></div><h2>PREFACE</h2></p><p>The modern world demands digitization of manual and paper-based systems to enhance efficiency, accuracy, and accessibility. Libraries, as the cornerstone of educational institutions, are no exception. Managing a large library with thousands of books, hundreds of members, and a constant flow of issuances and returns is an enormous challenge when done manually.</p><p>This project, the <strong>Library Management System</strong>, was undertaken with the aim of addressing this real-world challenge by developing a comprehensive, web-based software solution. The system is designed to serve as a complete digital library management platform, offering separate interfaces for the Librarian (Admin) and Students, with features covering every aspect of library operations.</p><p>This report documents the complete lifecycle of the project — from the initial system analysis and design through to implementation, testing, and evaluation. It is hoped that this project will demonstrate the practical application of programming concepts studied during the BCA program at Veer Bahadur Singh Purvanchal University, Jaunpur.</p><p><hr></p><p><hr></p><p><div class="pb"></div><h2>TABLE OF CONTENTS</h2></p><p><table><tr><th>Sr. No.</th><th>Topic</th><th>Page No.</th></tr><tr><td>—</td><td>Cover Page</td><td></td></tr><tr><td>—</td><td>Certificate</td><td></td></tr><tr><td>—</td><td>Declaration</td><td></td></tr><tr><td>—</td><td>Acknowledgement</td><td></td></tr><tr><td>—</td><td>Preface</td><td></td></tr><tr><td>—</td><td>Table of Contents</td><td></td></tr><tr><td><strong>1</strong></td><td><strong>Introduction &amp; Abstract</strong></td><td></td></tr><tr><td><strong>2</strong></td><td><strong>Objectives of the Project</strong></td><td></td></tr><tr><td><strong>3</strong></td><td><strong>System Analysis</strong></td><td></td></tr><tr><td>—</td><td>3.1 Existing System</td><td></td></tr><tr><td>—</td><td>3.2 Proposed System</td><td></td></tr><tr><td><strong>4</strong></td><td><strong>Feasibility Study</strong></td><td></td></tr><tr><td><strong>5</strong></td><td><strong>Software Requirement Specification (SRS)</strong></td><td></td></tr><tr><td>—</td><td>5.1 Hardware Requirements</td><td></td></tr><tr><td>—</td><td>5.2 Software Requirements</td><td></td></tr><tr><td><strong>6</strong></td><td><strong>System Design</strong></td><td></td></tr><tr><td>—</td><td>6.1 Data Flow Diagram (DFD)</td><td></td></tr><tr><td>—</td><td>6.2 ER Diagram Description</td><td></td></tr><tr><td><strong>7</strong></td><td><strong>Database Design</strong></td><td></td></tr><tr><td><strong>8</strong></td><td><strong>System Modules</strong></td><td></td></tr><tr><td><strong>9</strong></td><td><strong>Implementation &amp; Coding</strong></td><td></td></tr><tr><td><strong>10</strong></td><td><strong>Testing</strong></td><td></td></tr><tr><td><strong>11</strong></td><td><strong>Future Scope</strong></td><td></td></tr><tr><td><strong>12</strong></td><td><strong>Conclusion</strong></td><td></td></tr><tr><td><strong>13</strong></td><td><strong>Bibliography / References</strong></td><td></td></tr><tr><td><strong>14</strong></td><td><strong>Appendix — Source Code</strong></td><td></td></tr></table>
+<hr></p><p><hr></p><p><div class="pb"></div><h2>CHAPTER 1: INTRODUCTION</h2></p><p><h3>1.1 Abstract</h3></p><p>The <strong>Library Management System (LMS)</strong> is a full-stack web application designed to automate and digitize the core operations of a traditional library. It provides a secure, role-based platform where the <strong>Admin (Librarian)</strong> can manage the complete book catalog, library members, book issuance and returns, and fine collection; while <strong>Students (Members)</strong> can browse the catalog, check availability, and reserve books online.</p><p>This project is built using <strong>Node.js</strong> and <strong>Express.js</strong> at the backend, <strong>SQLite</strong> as the database, and <strong>HTML5, CSS3, and JavaScript</strong> at the frontend. Authentication is implemented using <strong>JWT (JSON Web Tokens)</strong> and passwords are securely hashed using <strong>bcrypt</strong>.</p><p><h3>1.2 Introduction</h3></p><p>Libraries are essential institutions for education and knowledge. However, managing a library manually — maintaining registers for books, member records, issue/return tracking, and fine calculation — is time-consuming and error-prone.</p><p>The proposed <strong>Library Management System</strong> replaces these manual processes with an automated, digital solution. It is a web-based application accessible through any modern browser, requiring no installation on the client side. The system maintains accurate, real-time records of all library operations.</p><p><hr></p><p><div class="pb"></div><h2>CHAPTER 2: OBJECTIVE OF THE PROJECT</h2></p><p>The main objectives of this project are:</p><p><ul><li><strong>Digitize Library Operations:</strong> Replace manual paper-based registers with a digital database system.</li>
+<li><strong>Role-Based Access:</strong> Provide separate, secure dashboards for Admin (Librarian) and Students.</li>
+<li><strong>Book Catalog Management:</strong> Allow admins to add, edit, delete, and search books with cover images.</li>
+<li><strong>Circulation Management:</strong> Automate book issuance and return processes with a 14-day return policy.</li>
+<li><strong>Automatic Fine Calculation:</strong> Calculate overdue fines at ₹2 per day automatically.</li>
+<li><strong>Reservation System:</strong> Allow students to reserve books that are currently unavailable.</li>
+<li><strong>Member Management:</strong> Maintain a complete database of library members (Students &amp; Faculty).</li>
+<li><strong>Data Visualization:</strong> Display library statistics through interactive charts and reports.</li>
+<li><strong>Profile Management:</strong> Allow users to update their personal details and change their password securely.</li>
+<li><strong>Secure Authentication:</strong> Protect all routes using JWT-based authentication and bcrypt password hashing.</li>
+</ul>
+<hr></p><p><div class="pb"></div><h2>CHAPTER 3: SYSTEM ANALYSIS</h2></p><p><h3>3.1 Existing System (Manual System)</h3></p><p>The existing manual library system has the following drawbacks:</p><p><ul><li>All records of books and members are maintained in physical registers.</li>
+<li>Searching for a specific book requires manually scanning through hundreds of pages.</li>
+<li>Tracking which member has borrowed which book is extremely tedious.</li>
+<li>Calculating overdue fines manually is prone to human error.</li>
+<li>There is no way for students to check book availability without physically visiting the library.</li>
+<li>Generating reports and statistics from manual data is very time-consuming.</li>
+<li>Data can be lost or damaged due to fire, flood, or simple negligence.</li>
+</ul>
+<h3>3.2 Proposed System (Automated System)</h3></p><p>The proposed Library Management System overcomes all the above limitations:</p><p><ul><li><strong>Centralized Digital Database:</strong> All records are stored in an SQLite database, safe from physical damage.</li>
+<li><strong>Instant Search:</strong> Books can be searched by title, author, or ISBN in milliseconds.</li>
+<li><strong>Automated Circulation:</strong> Issuance and return of books are tracked automatically with dates.</li>
+<li><strong>Auto Fine Calculation:</strong> Fines are calculated at ₹2 per day for overdue books, automatically.</li>
+<li><strong>Online Availability Check:</strong> Students can check whether a book is available from anywhere.</li>
+<li><strong>Reservation System:</strong> Students can reserve a book online if it is currently issued to someone else.</li>
+<li><strong>Secure Access:</strong> Passwords are hashed using bcrypt; JWT tokens protect all API routes.</li>
+<li><strong>Visual Reports:</strong> Admin can view real-time charts and statistics on the dashboard.</li>
+</ul>
+<hr></p><p><div class="pb"></div><h2>CHAPTER 4: FEASIBILITY STUDY</h2></p><p><h3>4.1 Technical Feasibility</h3>
+The system is built using Node.js (Express.js), SQLite, and standard web technologies — all of which are free, open-source, and run on any standard Windows/Linux PC. No special hardware or licensed software is required.</p><p><h3>4.2 Operational Feasibility</h3>
+The interface is designed to be clean and intuitive. The librarian (Admin) can learn to operate the system within a short period without any specialized IT training. Students only need to know how to use a web browser.</p><p><h3>4.3 Economic Feasibility</h3>
+The entire system is developed using open-source technologies, making the cost of development and deployment near zero. There are no licensing fees for Node.js, SQLite, or any other library used in this project.</p><p><h3>4.4 Time Feasibility</h3>
+The system was designed and developed as part of the BCA 6th Semester final year project within the allotted academic session (2024–2026).</p><p><hr></p><p><div class="pb"></div><h2>CHAPTER 5: HARDWARE &amp; SOFTWARE REQUIREMENTS</h2></p><p><h3>5.1 Hardware Requirements</h3></p><p><table><tr><th>Component</th><th>Minimum Requirement</th></tr><tr><td>Processor</td><td>Intel Core i3 or equivalent</td></tr><tr><td>RAM</td><td>4 GB</td></tr><tr><td>Hard Disk</td><td>500 MB free space</td></tr><tr><td>Display</td><td>1024 x 768 resolution</td></tr><tr><td>Network</td><td>Optional (for LAN deployment)</td></tr></table>
+<h3>5.2 Software Requirements</h3></p><p><table><tr><th>Component</th><th>Technology Used</th></tr><tr><td>Operating System</td><td>Windows 10/11</td></tr><tr><td>Backend Runtime</td><td>Node.js v18+</td></tr><tr><td>Backend Framework</td><td>Express.js v4</td></tr><tr><td>Database</td><td>SQLite3</td></tr><tr><td>Frontend</td><td>HTML5, CSS3, Vanilla JavaScript</td></tr><tr><td>Authentication</td><td>JSON Web Tokens (JWT), bcrypt.js</td></tr><tr><td>File Upload</td><td>Multer</td></tr><tr><td>Charts/Graphs</td><td>Chart.js (CDN)</td></tr><tr><td>Code Editor</td><td>Visual Studio Code</td></tr><tr><td>Web Browser</td><td>Google Chrome / Microsoft Edge</td></tr></table>
+<hr></p><p><div class="pb"></div><h2>CHAPTER 6: SYSTEM DESIGN</h2></p><p><h3>6.1 Data Flow Diagram (DFD)</h3></p><p><strong>Level 0 — Context Diagram:</strong>
+The Library Management System receives inputs from two external entities: the <strong>Admin</strong> and the <strong>Student</strong>. The system processes these inputs and interacts with the <strong>SQLite Database</strong> to store and retrieve data.</p><p><code>`</code>
+[Admin] ──────────────────────────┐
+                                   ▼
+                     ┌─────────────────────────┐
+[Student] ─────────► │  Library Management     │ ◄──► [SQLite Database]
+                     │       System            │
+                     └─────────────────────────┘
+                                   │
+                       Outputs: Reports, Confirmations,
+                       Book Status, Member Data
+<code>`</code></p><p><strong>Level 1 — DFD:</strong>
+<ul><li><strong>Process 1.0: User Authentication</strong> → Validates login credentials using JWT.</li>
+<li><strong>Process 2.0: Book Management</strong> → Add/Edit/Delete books in catalog.</li>
+<li><strong>Process 3.0: Member Management</strong> → Maintain member records.</li>
+<li><strong>Process 4.0: Circulation Management</strong> → Issue and Return of books.</li>
+<li><strong>Process 5.0: Fine Management</strong> → Calculate and record overdue fines.</li>
+<li><strong>Process 6.0: Reservation System</strong> → Reserve unavailable books.</li>
+<li><strong>Process 7.0: Report Generation</strong> → Generate statistical reports and charts.</li>
+</ul>
+<h3>6.2 ER Diagram Description</h3></p><p>The following entities and relationships exist in the system:</p><p><strong>Entities:</strong>
+<ul><li><strong>USER</strong> (id, name, email, password, role)</li>
+<li><strong>BOOK</strong> (id, title, author, isbn, genre, publisher, year, copies, available, rack, image)</li>
+<li><strong>MEMBER</strong> (id, name, email, phone, course, type, address)</li>
+<li><strong>ISSUED</strong> (id, memberId, memberName, bookId, bookTitle, issueDate, dueDate, status)</li>
+<li><strong>RETURNS</strong> (id, memberId, memberName, bookId, bookTitle, issueDate, returnDate, finePaid)</li>
+<li><strong>FINES</strong> (id, memberId, memberName, bookId, bookTitle, daysOverdue, fineAmount)</li>
+<li><strong>RESERVATIONS</strong> (id, userId, userEmail, bookId, bookTitle, date, status)</li>
+</ul>
+<strong>Relationships:</strong>
+<ul><li>A <strong>MEMBER</strong> can be <strong>ISSUED</strong> many <strong>BOOKS</strong>.</li>
+<li>A <strong>BOOK</strong> can be <strong>ISSUED</strong> to one MEMBER at a time.</li>
+<li>A <strong>MEMBER</strong> can <strong>RESERVE</strong> a BOOK when it is unavailable.</li>
+<li>A <strong>RETURN</strong> generates a <strong>FINE</strong> if overdue.</li>
+</ul>
+<hr></p><p><div class="pb"></div><h2>CHAPTER 7: DATABASE DESIGN</h2></p><p>The system uses <strong>SQLite</strong> as the database engine. SQLite is a lightweight, file-based relational database that requires no separate server process.</p><p><strong>Database File:</strong> <code>library.sqlite</code></p><p><h3>Table Structures:</h3></p><p><strong>Table 1: users</strong>
+<table><tr><th>Column</th><th>Type</th><th>Description</th></tr><tr><td>id</td><td>INTEGER (PK, Auto)</td><td>Unique user ID</td></tr><tr><td>name</td><td>TEXT</td><td>Full name</td></tr><tr><td>email</td><td>TEXT (UNIQUE)</td><td>Login email</td></tr><tr><td>password</td><td>TEXT</td><td>bcrypt hashed password</td></tr><tr><td>role</td><td>TEXT</td><td>'admin' or 'student'</td></tr></table>
+<strong>Table 2: books</strong>
+<table><tr><th>Column</th><th>Type</th><th>Description</th></tr><tr><td>id</td><td>TEXT (PK)</td><td>Book ID (e.g., B001)</td></tr><tr><td>title</td><td>TEXT</td><td>Book title</td></tr><tr><td>author</td><td>TEXT</td><td>Author name</td></tr><tr><td>isbn</td><td>TEXT</td><td>ISBN number</td></tr><tr><td>genre</td><td>TEXT</td><td>Category/Genre</td></tr><tr><td>publisher</td><td>TEXT</td><td>Publisher name</td></tr><tr><td>year</td><td>INTEGER</td><td>Publication year</td></tr><tr><td>copies</td><td>INTEGER</td><td>Total copies</td></tr><tr><td>available</td><td>INTEGER</td><td>Available copies</td></tr><tr><td>rack</td><td>TEXT</td><td>Rack location</td></tr><tr><td>image</td><td>TEXT</td><td>Cover image path</td></tr></table>
+<strong>Table 3: members</strong>
+<table><tr><th>Column</th><th>Type</th><th>Description</th></tr><tr><td>id</td><td>TEXT (PK)</td><td>Member ID (e.g., M001)</td></tr><tr><td>name</td><td>TEXT</td><td>Full name</td></tr><tr><td>email</td><td>TEXT</td><td>Email address</td></tr><tr><td>phone</td><td>TEXT</td><td>Phone number</td></tr><tr><td>course</td><td>TEXT</td><td>Course/Department</td></tr><tr><td>type</td><td>TEXT</td><td>'Student' or 'Faculty'</td></tr><tr><td>address</td><td>TEXT</td><td>Home address</td></tr></table>
+<strong>Table 4: issued</strong>
+<table><tr><th>Column</th><th>Type</th><th>Description</th></tr><tr><td>id</td><td>INTEGER (PK, Auto)</td><td>Issue record ID</td></tr><tr><td>memberId</td><td>TEXT</td><td>Member's ID</td></tr><tr><td>memberName</td><td>TEXT</td><td>Member's name</td></tr><tr><td>bookId</td><td>TEXT</td><td>Book's ID</td></tr><tr><td>bookTitle</td><td>TEXT</td><td>Book's title</td></tr><tr><td>issueDate</td><td>TEXT</td><td>Date of issuance</td></tr><tr><td>dueDate</td><td>TEXT</td><td>Return due date</td></tr><tr><td>status</td><td>TEXT</td><td>'Issued' or 'Returned'</td></tr></table>
+<strong>Table 5: returns</strong>
+<table><tr><th>Column</th><th>Type</th><th>Description</th></tr><tr><td>id</td><td>INTEGER (PK, Auto)</td><td>Return record ID</td></tr><tr><td>memberId</td><td>TEXT</td><td>Member's ID</td></tr><tr><td>bookId</td><td>TEXT</td><td>Book's ID</td></tr><tr><td>issueDate</td><td>TEXT</td><td>Original issue date</td></tr><tr><td>returnDate</td><td>TEXT</td><td>Actual return date</td></tr><tr><td>finePaid</td><td>REAL</td><td>Fine amount paid</td></tr></table>
+<strong>Table 6: fines</strong>
+<table><tr><th>Column</th><th>Type</th><th>Description</th></tr><tr><td>id</td><td>INTEGER (PK, Auto)</td><td>Fine record ID</td></tr><tr><td>memberId</td><td>TEXT</td><td>Member's ID</td></tr><tr><td>memberName</td><td>TEXT</td><td>Member's name</td></tr><tr><td>bookId</td><td>TEXT</td><td>Book's ID</td></tr><tr><td>daysOverdue</td><td>INTEGER</td><td>Number of overdue days</td></tr><tr><td>fineAmount</td><td>REAL</td><td>Fine amount (₹2/day)</td></tr></table>
+<strong>Table 7: reservations</strong>
+<table><tr><th>Column</th><th>Type</th><th>Description</th></tr><tr><td>id</td><td>INTEGER (PK, Auto)</td><td>Reservation ID</td></tr><tr><td>userId</td><td>INTEGER</td><td>Logged-in user's ID</td></tr><tr><td>userEmail</td><td>TEXT</td><td>User's email</td></tr><tr><td>bookId</td><td>TEXT</td><td>Reserved book's ID</td></tr><tr><td>bookTitle</td><td>TEXT</td><td>Reserved book's title</td></tr><tr><td>date</td><td>TEXT</td><td>Reservation date</td></tr><tr><td>status</td><td>TEXT</td><td>'Pending', 'Fulfilled', 'Canceled'</td></tr></table>
+<hr></p><p><div class="pb"></div><h2>CHAPTER 8: SYSTEM MODULES</h2></p><p>The project is divided into the following functional modules:</p><p><h3>Module 1: Authentication Module</h3>
+<ul><li>User Registration (with role selection: Admin/Student)</li>
+<li>Secure Login using JWT tokens</li>
+<li>Logout functionality</li>
+<li>Password change with old-password verification</li>
+</ul>
+<h3>Module 2: Admin Dashboard Module</h3>
+<ul><li>Total Books, Members, Issued Books, and Fine summary cards</li>
+<li>Books by Genre — Doughnut Chart (Chart.js)</li>
+<li>Monthly Issuance Trend — Bar Chart (Chart.js)</li>
+</ul>
+<h3>Module 3: Book Catalog Module</h3>
+<ul><li>Add new books with cover image upload (Multer)</li>
+<li>Edit existing book details</li>
+<li>Delete books</li>
+<li>Search books by title, author, or ISBN</li>
+<li>Filter books by genre</li>
+<li>Admin: Table view with thumbnails</li>
+<li>Student: Card/Grid view with availability status</li>
+</ul>
+<h3>Module 4: Member Management Module</h3>
+<ul><li>Add new library members (Student/Faculty)</li>
+<li>Edit member details</li>
+<li>Delete members</li>
+<li>Auto-registration: When a Student registers, they are automatically added to the Members list</li>
+</ul>
+<h3>Module 5: Book Circulation Module</h3>
+<ul><li>Issue a book to a member with automatic due date (14 days)</li>
+<li>Return a book with automatic fine calculation (₹2/day overdue)</li>
+<li>View currently issued books</li>
+</ul>
+<h3>Module 6: Fine Management Module</h3>
+<ul><li>View all collected fines</li>
+<li>Fine is automatically logged when a book is returned overdue</li>
+</ul>
+<h3>Module 7: Reservation Module</h3>
+<ul><li>Students can reserve out-of-stock books</li>
+<li>Admin can Fulfill or Cancel reservations</li>
+<li>Duplicate reservation prevention</li>
+</ul>
+<h3>Module 8: Reports &amp; Analytics Module</h3>
+<ul><li>Book Statistics Report</li>
+<li>Member Statistics Report</li>
+<li>Circulation Summary Report</li>
+<li>Financial (Fine) Summary Report</li>
+<li>Printable A4 report layout</li>
+</ul>
+<h3>Module 9: Profile Management Module</h3>
+<ul><li>View and update personal details (Name, Phone, Course, Address)</li>
+<li>Change password with old password verification</li>
+</ul>
+<hr></p><p><div class="pb"></div><h2>CHAPTER 9: IMPLEMENTATION &amp; CODING</h2></p><p>The project follows a standard full-stack web application architecture:</p><p><h3>9.1 Backend (server.js)</h3>
+<ul><li>Built with <strong>Node.js</strong> and <strong>Express.js</strong></li>
+<li>Handles all API requests (RESTful API architecture)</li>
+<li>Uses <strong>Multer</strong> for book cover image uploads</li>
+<li>Uses <strong>bcryptjs</strong> for password hashing</li>
+<li>Uses <strong>jsonwebtoken</strong> for JWT-based authentication</li>
+<li>All sensitive routes are protected by <code>authenticateToken</code> middleware</li>
+<li>Admin-only routes are protected by <code>authorizeAdmin</code> middleware</li>
+</ul>
+<h3>9.2 Frontend</h3>
+<ul><li>Built with <strong>HTML5, CSS3, and Vanilla JavaScript</strong> (Single Page Application)</li>
+<li><code>index.html</code> — Main dashboard (SPA with page sections)</li>
+<li><code>login.html</code> — Login page</li>
+<li><code>register.html</code> — Registration page</li>
+<li>JavaScript files handle all API calls via <code>fetch()</code></li>
+<li><code>Chart.js</code> is used for data visualization</li>
+</ul>
+<h3>9.3 Key Technologies Explained</h3>
+<ul><li><strong>JWT (JSON Web Token):</strong> After login, the server issues a token which is stored in localStorage and sent with every API request in the Authorization header.</li>
+<li><strong>bcrypt:</strong> User passwords are never stored in plain text. They are hashed using bcrypt before saving to the database.</li>
+<li><strong>SQLite:</strong> A file-based SQL database that stores all application data in <code>library.sqlite</code>.</li>
+<li><strong>Multer:</strong> A Node.js middleware for handling <code>multipart/form-data</code>, used for uploading book cover images.</li>
+<li><strong>Role-Based Access Control (RBAC):</strong> The system checks user roles at both frontend (to show/hide UI elements) and backend (to authorize API requests).</li>
+</ul>
+<h3>9.4 Screenshots / Snapshots of the System</h3></p><p>&gt; <strong>[INSTRUCTION FOR PRINTING: Insert the following screenshots in this section by taking them from your running application. Each screenshot should have a caption below it.]</strong></p><p><strong>Screenshot 1: Login Page</strong>
+<em>(Take screenshot of localhost:3000/login.html)</em></p><p><strong>Screenshot 2: Student Registration Page</strong>
+<em>(Take screenshot of localhost:3000/register.html)</em></p><p><strong>Screenshot 3: Admin Dashboard</strong>
+<em>(Login as Admin and take screenshot of Dashboard page)</em></p><p><strong>Screenshot 4: Book Catalog (Admin View - Table with thumbnails)</strong>
+<em>(Take screenshot of Books page when logged in as Admin)</em></p><p><strong>Screenshot 5: Book Catalog (Student View - Card Layout)</strong>
+<em>(Login as Student and take screenshot of Books page)</em></p><p><strong>Screenshot 6: Add New Book Form</strong>
+<em>(Take screenshot of Add Book modal/form)</em></p><p><strong>Screenshot 7: Members Management Page</strong>
+<em>(Take screenshot of Members page)</em></p><p><strong>Screenshot 8: Issue Book Form</strong>
+<em>(Take screenshot of Issue Book page)</em></p><p><strong>Screenshot 9: Return Book &amp; Fine Calculation</strong>
+<em>(Take screenshot of Return Book page showing fine amount)</em></p><p><strong>Screenshot 10: Reservations Page</strong>
+<em>(Take screenshot of Reservations page showing Pending status and action buttons)</em></p><p><strong>Screenshot 11: My Profile Page</strong>
+<em>(Take screenshot of Profile page showing Personal Details form)</em></p><p><strong>Screenshot 12: Reports &amp; Analytics Page</strong>
+<em>(Take screenshot of Reports page with charts)</em></p><p><hr></p><p><div class="pb"></div><h2>CHAPTER 10: TESTING</h2></p><p><h3>10.1 Testing Strategy</h3>
+Black-box testing was performed on all major modules to verify that the system behaves as expected.</p><p><h3>10.2 Test Cases</h3></p><p><table><tr><th>Test Case</th><th>Input</th><th>Expected Output</th><th>Result</th></tr><tr><td>Valid Login</td><td>Correct email &amp; password</td><td>JWT token issued, redirect to dashboard</td><td>Pass</td></tr><tr><td>Invalid Login</td><td>Wrong password</td><td>"Invalid password" error message</td><td>Pass</td></tr><tr><td>Add Book</td><td>Valid book details</td><td>Book added to catalog</td><td>Pass</td></tr><tr><td>Issue Book</td><td>Member + Book + Date</td><td>Book marked as Issued, Available count decremented</td><td>Pass</td></tr><tr><td>Return Book (On-time)</td><td>Issue ID + Return Date (within 14 days)</td><td>Book returned, no fine generated</td><td>Pass</td></tr><tr><td>Return Book (Overdue)</td><td>Issue ID + Return Date (after 14 days)</td><td>Fine calculated at ₹2/day, logged in fines table</td><td>Pass</td></tr><tr><td>Reserve Book</td><td>Student reserves out-of-stock book</td><td>Reservation created with 'Pending' status</td><td>Pass</td></tr><tr><td>Duplicate Reservation</td><td>Reserve same book twice</td><td>"Already reserved" error message</td><td>Pass</td></tr><tr><td>Change Password</td><td>Correct old password + new password</td><td>Password updated successfully</td><td>Pass</td></tr><tr><td>Wrong Old Password</td><td>Incorrect old password</td><td>"Incorrect old password" error</td><td>Pass</td></tr><tr><td>Register Student</td><td>Valid details</td><td>Account + Member record created automatically</td><td>Pass</td></tr><tr><td>Admin Route Access</td><td>Student tries to delete a book</td><td>403 Forbidden error from server</td><td>Pass</td></tr></table>
+<hr></p><p><div class="pb"></div><h2>CHAPTER 11: FUTURE SCOPE</h2></p><p>The following features can be added in future versions of this system:</p><p><ul><li><strong>Email/SMS Notifications:</strong> Send automated email reminders to members 1 day before the book's due date using Nodemailer.</li>
+<li><strong>Barcode/QR Code Scanner:</strong> Generate and scan barcodes for faster book issuance and returns.</li>
+<li><strong>E-Book Support:</strong> Allow members to read PDF versions of books directly within the platform.</li>
+<li><strong>Advanced Search (OPAC):</strong> An Online Public Access Catalog with multi-filter search.</li>
+<li><strong>Mobile Application:</strong> Develop a cross-platform mobile app using React Native for Android and iOS.</li>
+<li><strong>Multi-Library Support:</strong> Extend the system to manage multiple library branches.</li>
+<li><strong>AI-Based Book Recommendations:</strong> Suggest books to students based on their borrowing history.</li>
+</ul>
+<hr></p><p><div class="pb"></div><h2>CHAPTER 12: CONCLUSION</h2></p><p>The <strong>Library Management System</strong> was successfully designed, developed, and tested as part of the BCA 6th Semester Final Year Project. The system effectively automates all the core operations of a traditional library, including book management, member management, book circulation (issue and return), fine calculation, and reservations.</p><p>The project demonstrates the practical application of full-stack web development concepts learned during the BCA program, including database design with SQLite, RESTful API development with Node.js/Express.js, frontend development with HTML/CSS/JavaScript, and security implementation using JWT and bcrypt.</p><p>The system is stable, functional, and ready for deployment in any small to medium-sized library. It significantly reduces manual effort, minimizes errors, and provides a modern, user-friendly interface for both librarians and students.</p><p><hr></p><p><div class="pb"></div><h2>CHAPTER 13: BIBLIOGRAPHY / REFERENCES</h2></p><p><ul><li>Flanagan, D. (2020). <em>JavaScript: The Definitive Guide</em> (7th ed.). O'Reilly Media.</li>
+<li>Node.js Official Documentation — https://nodejs.org/en/docs/</li>
+<li>Express.js Official Documentation — https://expressjs.com/</li>
+<li>SQLite Official Documentation — https://www.sqlite.org/docs.html</li>
+<li>JSON Web Tokens (JWT) — https://jwt.io/introduction</li>
+<li>MDN Web Docs — https://developer.mozilla.org/</li>
+<li>Chart.js Documentation — https://www.chartjs.org/docs/</li>
+<li>Multer NPM Documentation — https://www.npmjs.com/package/multer</li>
+</ul>
+<hr></p><p><hr></p><p><div class="pb"></div><h2>APPENDIX: SOURCE CODE</h2></p><p>&gt; <strong>Note:</strong> The complete source code is provided in the accompanying file: <code>Source_Code_Appendix.txt</code>
+&gt;
+&gt; The source code includes all files:
+&gt; - <code>server.js</code> — Backend (Node.js + Express.js)
+&gt; - <code>public/index.html</code> — Main Dashboard (SPA)
+&gt; - <code>public/login.html</code> — Login Page
+&gt; - <code>public/register.html</code> — Registration Page
+&gt; - <code>public/css/style.css</code> — Stylesheet
+&gt; - <code>public/js/app.js</code> — Application Logic
+&gt; - <code>public/js/books.js</code> — Book Management
+&gt; - <code>public/js/members.js</code> — Member Management
+&gt; - <code>public/js/issue.js</code> — Issue Management
+&gt; - <code>public/js/return.js</code> — Return Management
+&gt; - <code>public/js/fines.js</code> — Fine Management
+&gt; - <code>public/js/reports.js</code> — Reports &amp; Charts
+&gt; - <code>public/js/profile.js</code> — Profile Management
+&gt; - <code>public/js/reservations.js</code> — Reservation System
+&gt; - <code>public/js/db.js</code> — Frontend Data Layer</p><p><hr></p><p><em>--- END OF PROJECT REPORT ---</em></p><p><em>Priyanshu Kumar Maurya</em>
+<em>Roll No.: 24736108322</em>
+<em>BCA 6th Semester | Session 2024–2026</em>
+<em>Veer Bahadur Singh Purvanchal University, Jaunpur</em>
+</p>
+</body>
+</html>

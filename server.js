@@ -19,7 +19,8 @@ const SECRET_KEY = 'super_secret_library_key';
 app.use(cors({
     origin: [
         'http://localhost:3000',
-        'https://library-project-pi-kohl.vercel.app'
+        'https://library-project-pi-kohl.vercel.app',
+        'https://library-project-1azx.onrender.com'
     ],
     credentials: true
 }));

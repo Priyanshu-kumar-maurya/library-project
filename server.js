@@ -16,7 +16,13 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const SECRET_KEY = 'super_secret_library_key'; 
 
-app.use(cors());
+app.use(cors({
+    origin: [
+        'http://localhost:3000',
+        'https://library-project-pi-kohl.vercel.app'
+    ],
+    credentials: true
+}));
 app.use(express.json());
 
 app.use(express.static(path.join(__dirname, 'public')));

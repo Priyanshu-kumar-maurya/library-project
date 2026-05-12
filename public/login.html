@@ -34,6 +34,9 @@
   </div>
 
   <script>
+    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    const API_BASE = isLocal ? '' : 'https://library-backend-XXXX.onrender.com';
+
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = document.getElementById('email').value;
@@ -41,7 +44,7 @@
       const errEl = document.getElementById('error-msg');
       
       try {
-        const res = await fetch('/api/login', {
+        const res = await fetch(API_BASE + '/api/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password })

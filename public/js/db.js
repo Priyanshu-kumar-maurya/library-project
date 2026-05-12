@@ -1,4 +1,7 @@
 
+const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+const API_BASE = isLocal ? '' : 'https://library-backend-XXXX.onrender.com';
+
 const API = {
     get headers() {
         return {
@@ -6,7 +9,8 @@ const API = {
             'Authorization': 'Bearer ' + localStorage.getItem('lms_token')
         };
     },
-    async request(url, method = 'GET', body = null) {
+    async request(path, method = 'GET', body = null) {
+        const url = API_BASE + path;
         const options = { method, headers: this.headers };
         if (body) options.body = JSON.stringify(body);
         try {

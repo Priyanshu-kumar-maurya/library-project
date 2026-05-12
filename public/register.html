@@ -42,6 +42,9 @@
   </div>
 
   <script>
+    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    const API_BASE = isLocal ? '' : 'https://library-backend-XXXX.onrender.com';
+
     document.getElementById('register-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('name').value;
@@ -52,7 +55,7 @@
       const msgEl = document.getElementById('msg');
       
       try {
-        const res = await fetch('/api/register', {
+        const res = await fetch(API_BASE + '/api/register', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name, email, phone, password, role })

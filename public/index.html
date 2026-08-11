@@ -4,7 +4,8 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Library Management System — BCA Final Year Project</title>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css"/>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script>
@@ -74,7 +75,7 @@
     <div class="topbar-right">
       <span class="date-tag" id="current-date"></span>
       <span class="admin-tag" id="user-display">👤 Admin</span>
-      <button onclick="logout()" style="margin-left:12px;background:#d32f2f;color:white;border:none;padding:6px 12px;border-radius:4px;cursor:pointer;font-weight:bold;">Logout</button>
+      <button onclick="logout()" class="logout-btn">🚪 Logout</button>
     </div>
   </div>
 
@@ -88,24 +89,28 @@
     </div>
     <div class="stats-grid">
       <div class="stat-card">
+        <div class="stat-glow"></div>
         <span class="stat-icon">📚</span>
         <span class="stat-num" id="stat-books">0</span>
         <span class="stat-label">Total Books</span>
         <span class="stat-sub up" id="stat-avail">0 Available</span>
       </div>
       <div class="stat-card s-gold">
+        <div class="stat-glow"></div>
         <span class="stat-icon">👥</span>
         <span class="stat-num" id="stat-members">0</span>
         <span class="stat-label">Total Members</span>
         <span class="stat-sub up">Registered Members</span>
       </div>
       <div class="stat-card s-green">
+        <div class="stat-glow"></div>
         <span class="stat-icon">📤</span>
         <span class="stat-num" id="stat-issued">0</span>
         <span class="stat-label">Books Issued</span>
         <span class="stat-sub up">Currently Out</span>
       </div>
       <div class="stat-card s-red">
+        <div class="stat-glow"></div>
         <span class="stat-icon">⚠️</span>
         <span class="stat-num" id="stat-overdue">0</span>
         <span class="stat-label">Overdue Books</span>

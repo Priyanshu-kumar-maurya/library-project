@@ -3,33 +3,110 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Login - Library Management System</title>
-  <link rel="stylesheet" href="css/style.css"/>
+  <title>Login — Library Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
   <style>
-    body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #f0f4f8; }
-    .auth-box { background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; border-top: 4px solid #0a1628; }
-    .auth-box h2 { color: #0a1628; margin-bottom: 8px; }
-    .auth-box p { color: #555; margin-bottom: 24px; font-size: 14px; }
-    .auth-box input { width: 100%; padding: 10px; margin-bottom: 16px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-    .auth-box button { width: 100%; padding: 12px; background: #0a1628; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
-    .auth-box button:hover { background: #1a2a40; }
-    .auth-links { margin-top: 16px; font-size: 12px; }
-    .auth-links a { color: #d4af37; text-decoration: none; }
-    .error-msg { color: #d32f2f; font-size: 12px; margin-bottom: 16px; display: none; }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      font-family:'Inter',sans-serif;
+      min-height:100vh;
+      display:flex;align-items:center;justify-content:center;
+      background:#0d1b2a;
+      position:relative;overflow:hidden;
+    }
+    body::before{
+      content:'';position:fixed;inset:0;
+      background:
+        radial-gradient(ellipse 70% 60% at 15% 15%, rgba(59,130,246,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 85% 85%, rgba(139,92,246,0.1) 0%, transparent 60%);
+      pointer-events:none;
+    }
+    .auth-container{
+      width:100%;max-width:420px;
+      padding:20px;position:relative;z-index:1;
+    }
+    .auth-logo{text-align:center;margin-bottom:28px;}
+    .logo-icon-wrap{
+      width:60px;height:60px;
+      background:linear-gradient(135deg,#3b82f6,#8b5cf6);
+      border-radius:16px;margin:0 auto 14px;
+      display:flex;align-items:center;justify-content:center;
+      font-size:1.8rem;
+      box-shadow:0 0 24px rgba(59,130,246,0.4);
+    }
+    .auth-logo h1{font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;color:#f1f5f9;letter-spacing:-0.5px;}
+    .auth-logo p{font-size:12px;color:#64748b;margin-top:4px;text-transform:uppercase;letter-spacing:0.8px;}
+    .auth-card{
+      background:rgba(17,34,64,0.75);
+      backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:20px;
+      padding:36px 36px 30px;
+      box-shadow:0 20px 60px rgba(0,0,0,0.5);
+    }
+    .auth-card h2{font-family:'Poppins',sans-serif;font-size:20px;font-weight:700;color:#f1f5f9;margin-bottom:6px;}
+    .auth-card > p{font-size:13px;color:#94a3b8;margin-bottom:28px;}
+    .form-group{margin-bottom:18px;}
+    .form-group label{display:block;font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.7px;margin-bottom:7px;}
+    .form-group input{
+      width:100%;padding:11px 15px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:10px;
+      color:#f1f5f9;font-family:'Inter',sans-serif;font-size:14px;
+      outline:none;
+      transition:border 0.2s,box-shadow 0.2s;
+    }
+    .form-group input:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,0.2);}
+    .form-group input::placeholder{color:#475569;}
+    .btn-login{
+      width:100%;padding:13px;
+      background:linear-gradient(135deg,#3b82f6,#2563eb);
+      color:#fff;border:none;border-radius:10px;
+      font-family:'Inter',sans-serif;font-size:14px;font-weight:700;
+      cursor:pointer;margin-top:8px;
+      box-shadow:0 4px 18px rgba(59,130,246,0.4);
+      transition:all 0.2s;
+    }
+    .btn-login:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(59,130,246,0.5);}
+    .btn-login:active{transform:none;}
+    .error-msg{
+      background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);
+      color:#f87171;border-radius:8px;padding:10px 14px;
+      font-size:13px;font-weight:500;
+      margin-bottom:18px;display:none;
+    }
+    .auth-links{text-align:center;margin-top:22px;font-size:13px;color:#64748b;}
+    .auth-links a{color:#3b82f6;text-decoration:none;font-weight:600;}
+    .auth-links a:hover{text-decoration:underline;}
   </style>
 </head>
 <body>
-  <div class="auth-box">
-    <h2>📚 LMS Login</h2>
-    <p>Sign in to access the dashboard</p>
-    <div id="error-msg" class="error-msg">Invalid credentials</div>
-    <form id="login-form">
-      <input type="email" id="email" placeholder="Email Address" required />
-      <input type="password" id="password" placeholder="Password" required />
-      <button type="submit">Sign In</button>
-    </form>
-    <div class="auth-links">
-      Don't have an account? <a href="register.html">Register here</a>
+  <div class="auth-container">
+    <div class="auth-logo">
+      <div class="logo-icon-wrap">📚</div>
+      <h1>Library MS</h1>
+      <p>BCA Final Year Project</p>
+    </div>
+    <div class="auth-card">
+      <h2>Welcome back 👋</h2>
+      <p>Sign in to access your dashboard</p>
+      <div id="error-msg" class="error-msg"></div>
+      <form id="login-form">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="your@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required />
+        </div>
+        <button type="submit" class="btn-login">Sign In →</button>
+      </form>
+      <div class="auth-links">
+        Don't have an account? <a href="register.html">Create one here</a>
+      </div>
     </div>
   </div>
 
@@ -39,10 +116,12 @@
 
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const btn = e.target.querySelector('.btn-login');
+      btn.textContent = 'Signing in...'; btn.disabled = true;
       const email = document.getElementById('email').value;
       const password = document.getElementById('password').value;
       const errEl = document.getElementById('error-msg');
-      
+      errEl.style.display = 'none';
       try {
         const res = await fetch(API_BASE + '/api/login', {
           method: 'POST',
@@ -50,19 +129,20 @@
           body: JSON.stringify({ email, password })
         });
         const data = await res.json();
-        
         if (res.ok) {
           localStorage.setItem('lms_token', data.token);
           localStorage.setItem('lms_user', data.name);
           localStorage.setItem('lms_role', data.role);
           window.location.href = 'index.html';
         } else {
-          errEl.textContent = data.error || 'Login failed';
+          errEl.textContent = data.error || 'Login failed. Check credentials.';
           errEl.style.display = 'block';
+          btn.textContent = 'Sign In →'; btn.disabled = false;
         }
       } catch (err) {
-        errEl.textContent = 'Server error. Is the backend running?';
+        errEl.textContent = 'Cannot connect to server. Is backend running?';
         errEl.style.display = 'block';
+        btn.textContent = 'Sign In →'; btn.disabled = false;
       }
     });
   </script>

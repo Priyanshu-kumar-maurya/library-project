@@ -22,6 +22,7 @@
 </head>
 <body>
 
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
 
 <aside class="sidebar">
   <div class="sidebar-logo">
@@ -71,7 +72,10 @@
 <main class="main">
 
   <div class="topbar">
-    <span class="topbar-title" id="page-title">Dashboard</span>
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Toggle navigation menu">☰</button>
+      <span class="topbar-title" id="page-title">Dashboard</span>
+    </div>
     <div class="topbar-right">
       <span class="date-tag" id="current-date"></span>
       <span class="admin-tag" id="user-display">👤 Admin</span>

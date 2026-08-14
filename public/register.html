@@ -83,6 +83,12 @@
     .auth-links a{color:#f59e0b;text-decoration:none;font-weight:600;}
     .auth-links a:hover{text-decoration:underline;}
     .role-hint{font-size:11px;color:#475569;margin-top:5px;}
+    @media (max-width: 480px) {
+      body { padding: 16px 12px; }
+      .auth-card { padding: 24px 20px 20px; border-radius: 16px; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .auth-logo h1 { font-size: 19px; }
+    }
   </style>
 </head>
 <body>

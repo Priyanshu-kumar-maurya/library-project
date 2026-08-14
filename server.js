@@ -46,9 +46,11 @@ const db = new sqlite3.Database('./library.sqlite', (err) => {
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 name TEXT,
                 email TEXT UNIQUE,
+                phone TEXT,
                 password TEXT,
                 role TEXT DEFAULT 'student'
             )`);
+            db.run(`ALTER TABLE users ADD COLUMN phone TEXT`, () => {});
             db.run(`CREATE TABLE IF NOT EXISTS books (
                 id TEXT PRIMARY KEY,
                 title TEXT,
@@ -138,7 +140,8 @@ app.post('/api/register', async (req, res) => {
     const userRole = role === 'admin' ? 'admin' : 'student'; // Validate role
     try {
         const hashedPassword = await bcrypt.hash(password, 10);
-        db.run(`INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)`, [name, email, hashedPassword, userRole], function(err) {
+        db.run(`INSERT INTO users (name, email, phone, password, role) VALUES (?, ?, ?, ?, ?)`, 
+            [name, email, phone || '', hashedPassword, userRole], function(err) {
             if (err) {
                 if (err.message.includes('UNIQUE')) return res.status(400).json({ error: 'Email already exists' });
                 return res.status(500).json({ error: err.message });
@@ -158,10 +161,16 @@ app.post('/api/register', async (req, res) => {
 });
 
 app.post('/api/login', (req, res) => {
-    const { email, password } = req.body;
-    db.get(`SELECT * FROM users WHERE email = ?`, [email], async (err, user) => {
+    const { email, identifier, password } = req.body;
+    const loginId = (identifier || email || '').trim();
+    
+    if (!loginId || !password) {
+        return res.status(400).json({ error: 'Email/Phone and password are required' });
+    }
+
+    db.get(`SELECT * FROM users WHERE email = ? OR phone = ?`, [loginId, loginId], async (err, user) => {
         if (err) return res.status(500).json({ error: err.message });
-        if (!user) return res.status(400).json({ error: 'User not found' });
+        if (!user) return res.status(400).json({ error: 'User not found with this Email or Phone Number' });
         
         const validPassword = await bcrypt.compare(password, user.password);
         if (!validPassword) return res.status(400).json({ error: 'Invalid password' });

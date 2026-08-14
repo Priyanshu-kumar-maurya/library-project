@@ -17,11 +17,7 @@ const PORT = process.env.PORT || 3000;
 const SECRET_KEY = 'super_secret_library_key'; 
 
 app.use(cors({
-    origin: [
-        'http://localhost:3000',
-        'https://library-project-pi-kohl.vercel.app',
-        'https://library-project-1azx.onrender.com'
-    ],
+    origin: (origin, callback) => callback(null, true),
     credentials: true
 }));
 app.use(express.json());

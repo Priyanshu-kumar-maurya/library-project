@@ -3,87 +3,130 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Login — Library Management System</title>
+  <title>Sign In — LibraryOS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
     body{
       font-family:'Inter',sans-serif;
       min-height:100vh;
       display:flex;align-items:center;justify-content:center;
-      background:#0d1b2a;
+      background:#070d18;
       position:relative;overflow:hidden;
+      color:#f8fafc;
+      padding:20px;
     }
     body::before{
       content:'';position:fixed;inset:0;
       background:
-        radial-gradient(ellipse 70% 60% at 15% 15%, rgba(59,130,246,0.12) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 50% at 85% 85%, rgba(139,92,246,0.1) 0%, transparent 60%);
+        radial-gradient(circle at 15% 20%, rgba(99,102,241,0.18) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(6,182,212,0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(139,92,246,0.06) 0%, transparent 60%);
+      pointer-events:none;
+    }
+    body::after{
+      content:'';position:fixed;inset:0;
+      background-image:radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size:28px 28px;
       pointer-events:none;
     }
     .auth-container{
       width:100%;max-width:420px;
-      padding:20px;position:relative;z-index:1;
+      position:relative;z-index:1;
     }
     .auth-logo{text-align:center;margin-bottom:28px;}
     .logo-icon-wrap{
-      width:60px;height:60px;
-      background:linear-gradient(135deg,#3b82f6,#8b5cf6);
+      width:58px;height:58px;
+      background:linear-gradient(135deg,#6366f1 0%,#3b82f6 50%,#06b6d4 100%);
       border-radius:16px;margin:0 auto 14px;
       display:flex;align-items:center;justify-content:center;
       font-size:1.8rem;
-      box-shadow:0 0 24px rgba(59,130,246,0.4);
+      box-shadow:0 0 28px rgba(99,102,241,0.45);
     }
-    .auth-logo h1{font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;color:#f1f5f9;letter-spacing:-0.5px;}
-    .auth-logo p{font-size:12px;color:#64748b;margin-top:4px;text-transform:uppercase;letter-spacing:0.8px;}
+    .auth-logo h1{
+      font-family:'Plus Jakarta Sans',sans-serif;
+      font-size:24px;font-weight:800;color:#fff;
+      letter-spacing:-0.5px;
+    }
+    .auth-logo p{
+      font-size:11.5px;color:#94a3b8;
+      margin-top:4px;text-transform:uppercase;
+      letter-spacing:1px;font-weight:600;
+    }
     .auth-card{
-      background:rgba(17,34,64,0.75);
-      backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-      border:1px solid rgba(255,255,255,0.12);
-      border-radius:20px;
-      padding:36px 36px 30px;
-      box-shadow:0 20px 60px rgba(0,0,0,0.5);
+      background:rgba(15,28,52,0.72);
+      backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:22px;
+      padding:36px 34px 30px;
+      box-shadow:0 24px 60px rgba(0,0,0,0.6), 0 0 30px rgba(99,102,241,0.15);
+      position:relative;
     }
-    .auth-card h2{font-family:'Poppins',sans-serif;font-size:20px;font-weight:700;color:#f1f5f9;margin-bottom:6px;}
-    .auth-card > p{font-size:13px;color:#94a3b8;margin-bottom:28px;}
-    .form-group{margin-bottom:18px;}
-    .form-group label{display:block;font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.7px;margin-bottom:7px;}
-    .form-group input{
-      width:100%;padding:11px 15px;
+    .auth-card::before{
+      content:'';position:absolute;top:0;left:20%;right:20%;height:2px;
+      background:linear-gradient(90deg,transparent,#6366f1,#06b6d4,transparent);
+    }
+    .auth-card h2{
+      font-family:'Plus Jakarta Sans',sans-serif;
+      font-size:20px;font-weight:800;color:#fff;
+      margin-bottom:6px;
+    }
+    .auth-card > p{font-size:13px;color:#94a3b8;margin-bottom:26px;}
+    .form-group{margin-bottom:18px;position:relative;}
+    .form-group label{
+      display:block;font-size:11px;font-weight:700;
+      color:#94a3b8;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:7px;
+    }
+    .input-wrap{position:relative;}
+    .input-wrap input{
+      width:100%;padding:12px 16px;
       background:rgba(255,255,255,0.04);
       border:1px solid rgba(255,255,255,0.12);
-      border-radius:10px;
-      color:#f1f5f9;font-family:'Inter',sans-serif;font-size:14px;
+      border-radius:12px;
+      color:#fff;font-family:'Inter',sans-serif;font-size:14px;
       outline:none;
-      transition:border 0.2s,box-shadow 0.2s;
+      transition:all 0.22s ease;
     }
-    .form-group input:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,0.2);}
-    .form-group input::placeholder{color:#475569;}
+    .input-wrap input:focus{
+      border-color:#6366f1;
+      box-shadow:0 0 0 3px rgba(99,102,241,0.3);
+      background:rgba(99,102,241,0.06);
+    }
+    .input-wrap input::placeholder{color:#64748b;}
+    .pass-toggle{
+      position:absolute;right:14px;top:50%;transform:translateY(-50%);
+      background:none;border:none;color:#94a3b8;cursor:pointer;
+      font-size:16px;line-height:1;padding:4px;
+    }
+    .pass-toggle:hover{color:#fff;}
     .btn-login{
       width:100%;padding:13px;
-      background:linear-gradient(135deg,#3b82f6,#2563eb);
-      color:#fff;border:none;border-radius:10px;
-      font-family:'Inter',sans-serif;font-size:14px;font-weight:700;
-      cursor:pointer;margin-top:8px;
-      box-shadow:0 4px 18px rgba(59,130,246,0.4);
-      transition:all 0.2s;
+      background:linear-gradient(135deg,#6366f1 0%,#3b82f6 50%,#06b6d4 100%);
+      color:#fff;border:none;border-radius:12px;
+      font-family:'Plus Jakarta Sans',sans-serif;font-size:14.5px;font-weight:700;
+      cursor:pointer;margin-top:10px;
+      box-shadow:0 6px 20px rgba(99,102,241,0.4);
+      transition:all 0.22s ease;
+      letter-spacing:0.2px;
     }
-    .btn-login:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(59,130,246,0.5);}
-    .btn-login:active{transform:none;}
+    .btn-login:hover{
+      transform:translateY(-2px);
+      box-shadow:0 8px 28px rgba(99,102,241,0.55);
+    }
+    .btn-login:active{transform:scale(0.98);}
     .error-msg{
-      background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);
-      color:#f87171;border-radius:8px;padding:10px 14px;
-      font-size:13px;font-weight:500;
-      margin-bottom:18px;display:none;
+      background:rgba(244,63,94,0.15);border:1px solid rgba(244,63,94,0.35);
+      color:#fb7185;border-radius:10px;padding:11px 16px;
+      font-size:13px;font-weight:600;
+      margin-bottom:20px;display:none;
     }
-    .auth-links{text-align:center;margin-top:22px;font-size:13px;color:#64748b;}
-    .auth-links a{color:#3b82f6;text-decoration:none;font-weight:600;}
-    .auth-links a:hover{text-decoration:underline;}
+    .auth-links{text-align:center;margin-top:24px;font-size:13px;color:#94a3b8;}
+    .auth-links a{color:#818cf8;text-decoration:none;font-weight:700;}
+    .auth-links a:hover{text-decoration:underline;color:#a5b4fc;}
     @media (max-width: 480px) {
-      body { padding: 16px 12px; }
-      .auth-card { padding: 26px 20px 22px; border-radius: 16px; }
-      .auth-logo h1 { font-size: 20px; }
+      .auth-card{padding:26px 22px 22px;border-radius:18px;}
+      .auth-logo h1{font-size:21px;}
     }
   </style>
 </head>
@@ -91,26 +134,31 @@
   <div class="auth-container">
     <div class="auth-logo">
       <div class="logo-icon-wrap">📚</div>
-      <h1>Library MS</h1>
-      <p>BCA Final Year Project</p>
+      <h1>LibraryOS</h1>
+      <p>Modern Management System</p>
     </div>
     <div class="auth-card">
-      <h2>Welcome back 👋</h2>
-      <p>Sign in to access your dashboard</p>
+      <h2>Welcome Back 👋</h2>
+      <p>Sign in with your Email or Mobile Number</p>
       <div id="error-msg" class="error-msg"></div>
       <form id="login-form">
         <div class="form-group">
-          <label>Email or Phone Number</label>
-          <input type="text" id="email" placeholder="Enter email or mobile number" required />
+          <label>Email or Mobile Number</label>
+          <div class="input-wrap">
+            <input type="text" id="email" placeholder="name@email.com or 10-digit mobile" required autocomplete="username" />
+          </div>
         </div>
         <div class="form-group">
           <label>Password</label>
-          <input type="password" id="password" placeholder="Enter your password" required />
+          <div class="input-wrap">
+            <input type="password" id="password" placeholder="Enter password" required autocomplete="current-password" />
+            <button type="button" class="pass-toggle" onclick="togglePassVisibility('password', this)" aria-label="Toggle password visibility">👁️</button>
+          </div>
         </div>
-        <button type="submit" class="btn-login">Sign In →</button>
+        <button type="submit" class="btn-login">Sign In to Dashboard →</button>
       </form>
       <div class="auth-links">
-        Don't have an account? <a href="register.html">Create one here</a>
+        Don't have an account? <a href="register.html">Create an Account</a>
       </div>
     </div>
   </div>
@@ -118,6 +166,17 @@
   <script>
     const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
     const API_BASE = isLocal ? '' : 'https://library-project-1azx.onrender.com';
+
+    function togglePassVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🔒';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
 
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -127,6 +186,7 @@
       const password = document.getElementById('password').value;
       const errEl = document.getElementById('error-msg');
       errEl.style.display = 'none';
+
       try {
         const res = await fetch(API_BASE + '/api/login', {
           method: 'POST',
@@ -140,14 +200,14 @@
           localStorage.setItem('lms_role', data.role);
           window.location.href = 'index.html';
         } else {
-          errEl.textContent = data.error || 'Login failed. Check credentials.';
+          errEl.textContent = data.error || 'Login failed. Invalid credentials.';
           errEl.style.display = 'block';
-          btn.textContent = 'Sign In →'; btn.disabled = false;
+          btn.textContent = 'Sign In to Dashboard →'; btn.disabled = false;
         }
       } catch (err) {
-        errEl.textContent = 'Cannot connect to server. Is backend running?';
+        errEl.textContent = 'Cannot connect to backend server. Please try again.';
         errEl.style.display = 'block';
-        btn.textContent = 'Sign In →'; btn.disabled = false;
+        btn.textContent = 'Sign In to Dashboard →'; btn.disabled = false;
       }
     });
   </script>

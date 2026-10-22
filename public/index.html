@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Library Management System — BCA Final Year Project</title>
+  <title>LibraryOS — Advanced Library Management System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css"/>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script>
@@ -16,6 +16,7 @@
     function logout() {
       localStorage.removeItem('lms_token');
       localStorage.removeItem('lms_user');
+      localStorage.removeItem('lms_role');
       window.location.href = 'login.html';
     }
   </script>
@@ -26,9 +27,11 @@
 
 <aside class="sidebar">
   <div class="sidebar-logo">
-    <span class="logo-icon">📚</span>
-    <h1>Library Management System</h1>
-    <p>BCA Final Year Project</p>
+    <div class="logo-icon">📚</div>
+    <div class="sidebar-logo-text">
+      <h1>LibraryOS</h1>
+      <span class="badge-pro">BCA Final Project</span>
+    </div>
   </div>
   <nav>
     <div class="nav-label">Main</div>
@@ -37,14 +40,14 @@
     </div>
     <div class="nav-label">Catalog</div>
     <div class="nav-item" onclick="showPage('books',this)">
-      <span class="nav-icon">📖</span> Books
+      <span class="nav-icon">📖</span> Book Catalog
     </div>
     <div class="nav-item" onclick="showPage('members',this)" id="nav-members">
-      <span class="nav-icon">👤</span> Members
+      <span class="nav-icon">👥</span> Members
     </div>
     <div class="nav-label" id="nav-label-circ">Circulation</div>
     <div class="nav-item" onclick="showPage('issue',this)" id="nav-issue">
-      <span class="nav-icon">➡️</span> Issue Book
+      <span class="nav-icon">📤</span> Issue Book
     </div>
     <div class="nav-item" onclick="showPage('return',this)" id="nav-return">
       <span class="nav-icon">↩️</span> Return Book
@@ -57,16 +60,19 @@
       <span class="nav-icon">📌</span> Reservations
     </div>
     <div class="nav-item" onclick="showPage('reports',this)" id="nav-reports">
-      <span class="nav-icon">📊</span> Reports
+      <span class="nav-icon">📊</span> Reports &amp; Analytics
     </div>
     <div class="nav-item" onclick="showPage('profile',this)">
       <span class="nav-icon">👤</span> My Profile
     </div>
     <div class="nav-item" onclick="showPage('about',this)">
-      <span class="nav-icon">ℹ️</span> About
+      <span class="nav-icon">ℹ️</span> System Specs
     </div>
   </nav>
-  <div class="sidebar-footer">&copy; 2024 Library System v1.0</div>
+  <div class="sidebar-footer">
+    <span class="status-dot">Live &amp; Synced</span>
+    <span>v2.0 PRO</span>
+  </div>
 </aside>
 
 <main class="main">
@@ -78,90 +84,144 @@
     </div>
     <div class="topbar-right">
       <span class="date-tag" id="current-date"></span>
-      <span class="admin-tag" id="user-display">👤 Admin</span>
+      <span class="admin-tag" id="user-display">👤 User</span>
       <button onclick="logout()" class="logout-btn">🚪 Logout</button>
     </div>
   </div>
 
-
+  <!-- DASHBOARD PAGE -->
   <div class="page active" id="page-dashboard">
     <div class="section-header">
       <div>
-        <h2>Dashboard</h2>
-        <p>Library overview and quick statistics</p>
+        <h2>System Dashboard</h2>
+        <p>Live metrics, inventory monitoring and recent circulation activity</p>
       </div>
     </div>
+
+    <!-- Quick Action Pills for Admin -->
+    <div class="quick-actions-bar" id="dash-quick-actions">
+      <div class="quick-action-pill" onclick="openModal('book-modal')">＋ Add Book</div>
+      <div class="quick-action-pill" onclick="showPage('issue')">📤 Issue Book</div>
+      <div class="quick-action-pill" onclick="showPage('return')">↩️ Return Book</div>
+      <div class="quick-action-pill" onclick="openModal('member-modal')">👥 Add Member</div>
+      <div class="quick-action-pill" onclick="showPage('reports')">📊 View Reports</div>
+    </div>
+
     <div class="stats-grid">
       <div class="stat-card">
         <div class="stat-glow"></div>
-        <span class="stat-icon">📚</span>
+        <div class="stat-header">
+          <div class="stat-icon-tile">📚</div>
+          <span class="badge bb">Inventory</span>
+        </div>
         <span class="stat-num" id="stat-books">0</span>
         <span class="stat-label">Total Books</span>
         <span class="stat-sub up" id="stat-avail">0 Available</span>
       </div>
       <div class="stat-card s-gold">
         <div class="stat-glow"></div>
-        <span class="stat-icon">👥</span>
+        <div class="stat-header">
+          <div class="stat-icon-tile">👥</div>
+          <span class="badge by">Community</span>
+        </div>
         <span class="stat-num" id="stat-members">0</span>
         <span class="stat-label">Total Members</span>
-        <span class="stat-sub up">Registered Members</span>
+        <span class="stat-sub up">Registered Borrowers</span>
       </div>
       <div class="stat-card s-green">
         <div class="stat-glow"></div>
-        <span class="stat-icon">📤</span>
+        <div class="stat-header">
+          <div class="stat-icon-tile">📤</div>
+          <span class="badge bg">Circulation</span>
+        </div>
         <span class="stat-num" id="stat-issued">0</span>
-        <span class="stat-label">Books Issued</span>
-        <span class="stat-sub up">Currently Out</span>
+        <span class="stat-label">Active Loans</span>
+        <span class="stat-sub up">Currently Borrowed</span>
       </div>
       <div class="stat-card s-red">
         <div class="stat-glow"></div>
-        <span class="stat-icon">⚠️</span>
+        <div class="stat-header">
+          <div class="stat-icon-tile">⚠️</div>
+          <span class="badge br">Alerts</span>
+        </div>
         <span class="stat-num" id="stat-overdue">0</span>
         <span class="stat-label">Overdue Books</span>
-        <span class="stat-sub down">Needs Attention</span>
+        <span class="stat-sub down">Requires Attention</span>
       </div>
     </div>
+
     <div class="dash-grid">
       <div class="dash-card">
-        <div class="dash-card-head"><h3>📋 Recently Added Books</h3></div>
+        <div class="dash-card-head">
+          <h3>📋 Recently Added Books</h3>
+        </div>
         <div id="dash-books">
           <div class="mini-row"><div><div class="t">No books yet</div><div class="s">Add books to see them here</div></div></div>
         </div>
       </div>
       <div class="dash-card">
-        <div class="dash-card-head"><h3>🔄 Recent Transactions</h3></div>
+        <div class="dash-card-head">
+          <h3>🔄 Recent Transactions</h3>
+        </div>
         <div id="dash-tx">
           <div class="mini-row"><div><div class="t">No transactions yet</div><div class="s">Issue books to see activity</div></div></div>
         </div>
       </div>
     </div>
+
     <div class="dash-grid" id="dash-charts" style="margin-top: 24px;">
       <div class="dash-card">
         <div class="dash-card-head"><h3>📊 Books by Category</h3></div>
-        <div style="padding:16px;"><canvas id="booksChart"></canvas></div>
+        <div style="padding:20px;height:260px;position:relative;"><canvas id="booksChart"></canvas></div>
       </div>
       <div class="dash-card">
         <div class="dash-card-head"><h3>📈 Issuance Trend</h3></div>
-        <div style="padding:16px;"><canvas id="issueChart"></canvas></div>
+        <div style="padding:20px;height:260px;position:relative;"><canvas id="issueChart"></canvas></div>
       </div>
     </div>
   </div>
 
-
+  <!-- BOOKS PAGE -->
   <div class="page" id="page-books">
     <div class="section-header">
-      <div><h2>Book Catalog</h2><p>Manage all books in the library</p></div>
-      <button class="btn btn-navy" id="add-book-btn" onclick="openModal('book-modal')">＋ Add New Book</button>
+      <div>
+        <h2>Book Catalog</h2>
+        <p>Explore, search, filter and manage library books</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button class="btn btn-navy" id="add-book-btn" onclick="openModal('book-modal')">＋ Add New Book</button>
+      </div>
     </div>
+
+    <!-- Filter Pills for Genres -->
+    <div class="filter-pills" id="genre-pills">
+      <div class="filter-pill active" onclick="setGenreFilter('')">All Genres</div>
+      <div class="filter-pill" onclick="setGenreFilter('Fiction')">Fiction</div>
+      <div class="filter-pill" onclick="setGenreFilter('Non-Fiction')">Non-Fiction</div>
+      <div class="filter-pill" onclick="setGenreFilter('Science')">Science</div>
+      <div class="filter-pill" onclick="setGenreFilter('Technology')">Technology</div>
+      <div class="filter-pill" onclick="setGenreFilter('History')">History</div>
+      <div class="filter-pill" onclick="setGenreFilter('Mathematics')">Mathematics</div>
+      <div class="filter-pill" onclick="setGenreFilter('Literature')">Literature</div>
+      <div class="filter-pill" onclick="setGenreFilter('Reference')">Reference</div>
+    </div>
+
     <div class="search-bar">
-      <input type="text" id="book-search" placeholder="🔍  Search by title, author, or ISBN..." oninput="filterBooks()"/>
-      <select id="book-filter-genre" onchange="filterBooks()">
+      <div class="search-input-wrap">
+        <input type="text" id="book-search" placeholder="🔍  Search by title, author, or ISBN..." oninput="filterBooks()"/>
+      </div>
+      <select id="book-filter-genre" onchange="filterBooks()" style="display:none;">
         <option value="">All Genres</option>
         <option>Fiction</option><option>Non-Fiction</option><option>Science</option>
         <option>Technology</option><option>History</option><option>Mathematics</option>
         <option>Literature</option><option>Reference</option>
       </select>
+      <div style="display:flex;gap:6px;" id="book-view-switcher">
+        <button class="btn btn-sm btn-edit" id="btn-view-grid" onclick="switchBookView('grid')" title="Grid View">🔲 Cards</button>
+        <button class="btn btn-sm btn-cancel" id="btn-view-table" onclick="switchBookView('table')" title="Table View">📑 Table</button>
+      </div>
     </div>
+
     <div id="books-container">
       <div class="table-wrap">
         <table>
@@ -172,34 +232,44 @@
             </tr>
           </thead>
           <tbody id="books-tbody">
-            <tr class="empty-row"><td colspan="8">No books added yet. Click "Add New Book" to get started.</td></tr>
+            <tr class="empty-row"><td colspan="8">No books found. Click "Add New Book" to start.</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </div>
 
-
+  <!-- MEMBERS PAGE -->
   <div class="page" id="page-members">
     <div class="section-header">
-      <div><h2>Library Members</h2><p>Manage registered library members</p></div>
+      <div>
+        <h2>Library Members</h2>
+        <p>Manage registered student and faculty memberships</p>
+      </div>
       <button class="btn btn-navy" onclick="openModal('member-modal')">＋ Add Member</button>
     </div>
     <div class="search-bar">
-      <input type="text" id="member-search" placeholder="🔍  Search members..." oninput="filterMembers()"/>
+      <div class="search-input-wrap">
+        <input type="text" id="member-search" placeholder="🔍  Search members by name, email or phone..." oninput="filterMembers()"/>
+      </div>
     </div>
     <div class="member-cards" id="member-cards">
-      <div style="grid-column:1/-1;text-align:center;padding:32px;font-family:'Times New Roman',serif;font-size:12px;color:#333;font-style:italic;line-height:1.5;">
+      <div style="grid-column:1/-1;text-align:center;padding:48px 20px;color:var(--text-muted);font-style:italic;">
         No members added yet.
       </div>
     </div>
   </div>
+
+  <!-- ISSUE BOOK PAGE -->
   <div class="page" id="page-issue">
     <div class="section-header">
-      <div><h2>Issue Book</h2><p>Lend a book to a registered member</p></div>
+      <div>
+        <h2>Issue Book</h2>
+        <p>Lend a book to a registered member with automated tracking</p>
+      </div>
     </div>
     <div class="form-box">
-      <h3>📤 Issue Book Form</h3>
+      <h3>📤 Book Loan Details</h3>
       <div class="form-grid">
         <div class="form-group">
           <label>Select Member *</label>
@@ -218,17 +288,17 @@
           <input type="date" id="due-date"/>
         </div>
       </div>
-      <div style="margin-top:16px;">
-        <button class="btn btn-navy" onclick="issueBook()">📤 Issue Book</button>
+      <div style="margin-top:20px;">
+        <button class="btn btn-navy" onclick="issueBook()">📤 Issue Book Now</button>
       </div>
     </div>
-    <div class="section-header" style="margin-top:0;">
+    <div class="section-header" style="margin-top:10px;">
       <div><h2>Currently Issued Books</h2></div>
     </div>
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>#</th><th>Member</th><th>Book</th><th>Issue Date</th><th>Due Date</th><th>Status</th></tr>
+          <tr><th>#</th><th>Member</th><th>Book Title</th><th>Issue Date</th><th>Due Date</th><th>Status</th></tr>
         </thead>
         <tbody id="issued-tbody">
           <tr class="empty-row"><td colspan="6">No books currently issued.</td></tr>
@@ -237,13 +307,16 @@
     </div>
   </div>
 
-
+  <!-- RETURN BOOK PAGE -->
   <div class="page" id="page-return">
     <div class="section-header">
-      <div><h2>Return Book</h2><p>Process book returns and calculate fines</p></div>
+      <div>
+        <h2>Return Book</h2>
+        <p>Process book returns, restock inventory and calculate fines</p>
+      </div>
     </div>
     <div class="form-box">
-      <h3>↩️ Return Book Form</h3>
+      <h3>↩️ Return Processing</h3>
       <div class="form-grid">
         <div class="form-group">
           <label>Select Member *</label>
@@ -258,22 +331,22 @@
           <input type="date" id="return-date"/>
         </div>
         <div class="form-group">
-          <label>Fine Amount (₹2 per day overdue)</label>
+          <label>Calculated Fine (₹2/day overdue)</label>
           <input type="text" id="fine-amount" readonly placeholder="Auto calculated"
-            style="background:#f5f5f5;cursor:not-allowed;font-family:'Times New Roman',serif;font-size:12px;"/>
+            style="cursor:not-allowed;font-weight:700;color:var(--gold);background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.3);"/>
         </div>
       </div>
-      <div style="margin-top:16px;">
-        <button class="btn btn-gold" onclick="returnBook()">↩️ Process Return</button>
+      <div style="margin-top:20px;">
+        <button class="btn btn-gold" onclick="returnBook()">↩️ Complete Return</button>
       </div>
     </div>
-    <div class="section-header" style="margin-top:0;">
+    <div class="section-header" style="margin-top:10px;">
       <div><h2>Return History</h2></div>
     </div>
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>#</th><th>Member</th><th>Book</th><th>Issue Date</th><th>Return Date</th><th>Fine Paid</th></tr>
+          <tr><th>#</th><th>Member</th><th>Book Title</th><th>Issue Date</th><th>Return Date</th><th>Fine Paid</th></tr>
         </thead>
         <tbody id="return-tbody">
           <tr class="empty-row"><td colspan="6">No returns processed yet.</td></tr>
@@ -282,22 +355,25 @@
     </div>
   </div>
 
-
+  <!-- FINES PAGE -->
   <div class="page" id="page-fines">
     <div class="section-header">
-      <div><h2>Fine Management</h2><p>Track overdue book fines</p></div>
+      <div>
+        <h2>Fine Management</h2>
+        <p>Track overdue book penalties and settlement status</p>
+      </div>
     </div>
     <div class="fine-banner">
       <span class="fi">💰</span>
       <div>
-        <h3>Fine Policy</h3>
-        <p>Late return fine: <strong>₹2 per day</strong> after due date. Fines are automatically calculated on return.</p>
+        <h3>Late Return Policy</h3>
+        <p>Late return fine rate: <strong>₹2 per day</strong> after the designated 14-day due date. Fines are calculated on return.</p>
       </div>
     </div>
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>#</th><th>Member</th><th>Book</th><th>Days Overdue</th><th>Fine Amount</th><th>Status</th></tr>
+          <tr><th>#</th><th>Member</th><th>Book Title</th><th>Days Overdue</th><th>Fine Amount</th><th>Status</th></tr>
         </thead>
         <tbody id="fines-tbody">
           <tr class="empty-row"><td colspan="6">No fines recorded yet.</td></tr>
@@ -306,36 +382,42 @@
     </div>
   </div>
 
-
+  <!-- REPORTS PAGE -->
   <div class="page" id="page-reports">
     <div class="section-header">
-      <div><h2>Reports &amp; Analytics</h2><p>Library statistics and summary</p></div>
+      <div>
+        <h2>Reports &amp; Analytics</h2>
+        <p>Complete statistical overview of library assets and transactions</p>
+      </div>
       <button class="btn btn-gold" onclick="window.print()">🖨️ Print Report</button>
     </div>
     <div class="report-grid">
       <div class="report-card">
-        <div class="report-head">📚 Book Statistics</div>
+        <div class="report-head">📚 Inventory Statistics</div>
         <div class="report-body" id="report-books"></div>
       </div>
       <div class="report-card">
-        <div class="report-head">👥 Member Statistics</div>
+        <div class="report-head">👥 Member Demographics</div>
         <div class="report-body" id="report-members"></div>
       </div>
       <div class="report-card">
-        <div class="report-head">🔄 Circulation Summary</div>
+        <div class="report-head">🔄 Circulation Performance</div>
         <div class="report-body" id="report-circulation"></div>
       </div>
       <div class="report-card">
-        <div class="report-head">💰 Financial Summary</div>
+        <div class="report-head">💰 Revenue &amp; Fines</div>
         <div class="report-body" id="report-finance"></div>
       </div>
     </div>
   </div>
 
-
+  <!-- RESERVATIONS PAGE -->
   <div class="page" id="page-reservations">
     <div class="section-header">
-      <div><h2>Reservations</h2><p>Manage reserved books</p></div>
+      <div>
+        <h2>Book Reservations</h2>
+        <p>Manage member reservations for currently unavailable books</p>
+      </div>
     </div>
     <div class="table-wrap">
       <table>
@@ -343,21 +425,26 @@
           <tr><th>#</th><th>User Email</th><th>Book Title</th><th>Date</th><th>Status</th><th class="admin-only">Actions</th></tr>
         </thead>
         <tbody id="reservations-tbody">
-          <tr class="empty-row"><td colspan="5">No reservations found.</td></tr>
+          <tr class="empty-row"><td colspan="6">No reservations found.</td></tr>
         </tbody>
       </table>
     </div>
   </div>
+
+  <!-- PROFILE PAGE -->
   <div class="page" id="page-profile">
     <div class="section-header">
-      <div><h2>My Profile</h2><p>Manage your account settings</p></div>
+      <div>
+        <h2>My Account &amp; Profile</h2>
+        <p>Manage personal credentials and security settings</p>
+      </div>
     </div>
-    <div class="form-box" style="max-width: 600px; margin-bottom: 20px;">
-      <h3>👤 Personal Details</h3>
+    <div class="form-box" style="max-width: 640px; margin-bottom: 24px;">
+      <h3>👤 Account Details</h3>
       <div class="form-grid">
         <div class="form-group full">
           <label>Full Name</label>
-          <input type="text" id="profile-name" placeholder="Enter your name"/>
+          <input type="text" id="profile-name" placeholder="Enter your full name"/>
         </div>
         <div class="form-group">
           <label>Phone Number</label>
@@ -365,46 +452,49 @@
         </div>
         <div class="form-group">
           <label>Course / Department</label>
-          <input type="text" id="profile-course" placeholder="BCA, BBA, etc."/>
+          <input type="text" id="profile-course" placeholder="e.g. BCA 3rd Year"/>
         </div>
         <div class="form-group full">
           <label>Address</label>
-          <input type="text" id="profile-address" placeholder="Full address"/>
+          <input type="text" id="profile-address" placeholder="Residential address"/>
         </div>
       </div>
-      <div style="margin-top:16px;">
-        <button class="btn btn-navy" onclick="updateProfileDetails()">Save Details</button>
+      <div style="margin-top:20px;">
+        <button class="btn btn-navy" onclick="updateProfileDetails()">💾 Save Profile</button>
       </div>
     </div>
 
-    <div class="form-box" style="max-width: 600px;">
-      <h3>🔒 Change Password</h3>
+    <div class="form-box" style="max-width: 640px;">
+      <h3>🔒 Security &amp; Password</h3>
       <div class="form-grid">
         <div class="form-group full">
-          <label>Old Password</label>
+          <label>Current Password</label>
           <input type="password" id="profile-old-pass" placeholder="Enter current password"/>
         </div>
         <div class="form-group full">
           <label>New Password</label>
-          <input type="password" id="profile-new-pass" placeholder="Enter new password"/>
+          <input type="password" id="profile-new-pass" placeholder="Enter new secure password"/>
         </div>
       </div>
-      <div style="margin-top:16px;">
-        <button class="btn btn-navy" onclick="updatePassword()">Update Password</button>
+      <div style="margin-top:20px;">
+        <button class="btn btn-navy" onclick="updatePassword()">🔑 Update Password</button>
       </div>
     </div>
   </div>
 
-
+  <!-- ABOUT PAGE -->
   <div class="page" id="page-about">
     <div class="section-header">
-      <div><h2>About This Project</h2></div>
+      <div>
+        <h2>System Specifications</h2>
+        <p>Project architecture, technology stack, and academic information</p>
+      </div>
     </div>
-    <div style="background:#fff;border:1px solid rgba(10,22,40,0.12);border-left:4px solid #0a1628;border-radius:4px;padding:28px;max-width:640px;">
-      <div style="text-align:center;margin-bottom:22px;">
-        <div style="font-size:2.5rem;margin-bottom:8px;">📚</div>
-        <div style="font-family:'Times New Roman',serif;font-size:16px;font-weight:bold;color:#0a1628;line-height:1.5;">Library Management System</div>
-        <div style="font-family:'Times New Roman',serif;font-size:12px;color:#333;line-height:1.5;margin-top:4px;">BCA / BSc Final Year Project</div>
+    <div class="form-box" style="max-width: 720px;">
+      <div style="text-align:center;margin-bottom:24px;">
+        <div style="width:64px;height:64px;background:var(--grad-primary);border-radius:var(--radius-md);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 0 24px var(--accent-glow);">📚</div>
+        <h3 style="font-family:var(--font-heading);font-size:18px;font-weight:800;color:var(--text-primary);border-bottom:none;margin-bottom:4px;justify-content:center;">Library Management System</h3>
+        <p style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1px;font-weight:700;">VBSPU · BCA Final Year Project</p>
       </div>
       <div id="about-rows"></div>
     </div>
@@ -412,7 +502,7 @@
 
 </main>
 
-
+<!-- BOOK MODAL -->
 <div class="modal-overlay" id="book-modal">
   <div class="modal">
     <div class="modal-head">
@@ -449,7 +539,7 @@
   </div>
 </div>
 
-
+<!-- MEMBER MODAL -->
 <div class="modal-overlay" id="member-modal">
   <div class="modal">
     <div class="modal-head">
@@ -460,7 +550,7 @@
       <input type="hidden" id="member-edit-id"/>
       <div class="form-grid">
         <div class="form-group"><label>Full Name *</label><input type="text" id="member-name" placeholder="Full name"/></div>
-        <div class="form-group"><label>Member ID</label><input type="text" id="member-id-field" readonly style="background:#f5f5f5;"/></div>
+        <div class="form-group"><label>Member ID</label><input type="text" id="member-id-field" readonly style="cursor:not-allowed;color:var(--text-muted);background:rgba(255,255,255,0.03);"/></div>
         <div class="form-group"><label>Email</label><input type="email" id="member-email" placeholder="email@example.com"/></div>
         <div class="form-group"><label>Phone</label><input type="text" id="member-phone" placeholder="Mobile number"/></div>
         <div class="form-group"><label>Class / Course</label><input type="text" id="member-course" placeholder="e.g. BCA 3rd Year"/></div>
@@ -477,7 +567,9 @@
     </div>
   </div>
 </div>
+
 <div class="toast" id="toast"></div>
+
 <script src="js/db.js"></script>
 <script src="js/books.js"></script>
 <script src="js/members.js"></script>
